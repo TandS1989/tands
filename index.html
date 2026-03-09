@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>不動産ライター | ポートフォリオ</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;600&family=Shippori+Mincho:wght@400;600;800&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #1a1208;
+    --paper: #f5f0e8;
+    --warm: #c8a96e;
+    --accent: #8b4513;
+    --muted: #7a6e5f;
+    --light: #ede8dc;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Noto Serif JP', serif;
+    background: var(--paper);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE TEXTURE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.5;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 4rem;
+    mix-blend-mode: multiply;
+  }
+
+  .nav-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8rem 4rem 4rem 6rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--warm);
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Shippori Mincho', serif;
+    font-size: clamp(3rem, 5vw, 5.5rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.4s forwards;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--accent);
+    font-family: 'DM Serif Display', serif;
+  }
+
+  .hero-sub {
+    font-size: 1rem;
+    line-height: 2;
+    color: var(--muted);
+    max-width: 400px;
+    margin-bottom: 3rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.6s forwards;
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 2rem;
+    background: var(--accent);
+    color: white;
+    text-decoration: none;
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    transition: all 0.3s;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.8s forwards;
+    width: fit-content;
+  }
+
+  .hero-cta:hover {
+    background: var(--ink);
+    gap: 1.5rem;
+  }
+
+  .hero-right {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #2c1810 0%, #5c3317 40%, #8b5e3c 100%);
+  }
+
+  .hero-pattern {
+    position: absolute;
+    inset: 0;
+    opacity: 0.08;
+    background-image: 
+      repeating-linear-gradient(0deg, transparent, transparent 40px, rgba(255,255,255,0.3) 40px, rgba(255,255,255,0.3) 41px),
+      repeating-linear-gradient(90deg, transparent, transparent 40px, rgba(255,255,255,0.3) 40px, rgba(255,255,255,0.3) 41px);
+  }
+
+  .hero-number {
+    position: absolute;
+    bottom: 3rem;
+    right: 3rem;
+    font-family: 'DM Serif Display', serif;
+    font-size: 12rem;
+    color: rgba(255,255,255,0.05);
+    line-height: 1;
+    user-select: none;
+  }
+
+  .hero-tagline {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    writing-mode: vertical-rl;
+    font-family: 'Shippori Mincho', serif;
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: rgba(255,255,255,0.7);
+    letter-spacing: 0.3em;
+    opacity: 0;
+    animation: fadeIn 1.2s 1s forwards;
+  }
+
+  .scroll-indicator {
+    position: absolute;
+    bottom: 3rem;
+    left: 6rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--muted);
+    opacity: 0;
+    animation: fadeIn 1s 1.2s forwards;
+  }
+
+  .scroll-line {
+    width: 40px;
+    height: 1px;
+    background: var(--warm);
+    animation: expand 1.5s 1.5s ease-out forwards;
+    transform-origin: left;
+    transform: scaleX(0);
+  }
+
+  /* ── STATS ── */
+  .stats {
+    background: var(--ink);
+    padding: 4rem 6rem;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+  }
+
+  .stat-item {
+    text-align: center;
+    padding: 1rem;
+    border-right: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .stat-item:last-child { border-right: none; }
+
+  .stat-number {
+    font-family: 'DM Serif Display', serif;
+    font-size: 3.5rem;
+    color: var(--warm);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .stat-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: rgba(255,255,255,0.4);
+    text-transform: uppercase;
+  }
+
+  /* ── SECTION COMMON ── */
+  section { padding: 7rem 6rem; }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 2rem;
+    margin-bottom: 5rem;
+  }
+
+  .section-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1rem;
+    color: var(--warm);
+    letter-spacing: 0.2em;
+  }
+
+  .section-title {
+    font-family: 'Shippori Mincho', serif;
+    font-size: clamp(2rem, 3vw, 3rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: var(--light);
+    margin-left: 1rem;
+  }
+
+  /* ── PROFILE ── */
+  .profile {
+    background: white;
+  }
+
+  .profile-inner {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: 6rem;
+    align-items: start;
+  }
+
+  .profile-visual {
+    position: relative;
+  }
+
+  .profile-img-wrap {
+    width: 100%;
+    aspect-ratio: 3/4;
+    background: linear-gradient(160deg, #c8a96e22, #8b451322);
+    border: 1px solid var(--light);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .profile-img-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'DM Serif Display', serif;
+    font-size: 6rem;
+    color: var(--warm);
+    opacity: 0.3;
+  }
+
+  .profile-badge {
+    position: absolute;
+    bottom: -1.5rem;
+    right: -1.5rem;
+    width: 100px;
+    height: 100px;
+    background: var(--accent);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: white;
+  }
+
+  .badge-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.8rem;
+    line-height: 1;
+  }
+
+  .badge-text {
+    font-size: 0.55rem;
+    letter-spacing: 0.1em;
+    text-align: center;
+  }
+
+  .profile-content { padding-top: 1rem; }
+
+  .profile-name {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 2.2rem;
+    font-weight: 800;
+    margin-bottom: 0.3rem;
+  }
+
+  .profile-name-en {
+    font-family: 'DM Serif Display', serif;
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--warm);
+    letter-spacing: 0.1em;
+    margin-bottom: 2rem;
+  }
+
+  .profile-bio {
+    font-size: 0.95rem;
+    line-height: 2.2;
+    color: var(--muted);
+    margin-bottom: 2.5rem;
+  }
+
+  .profile-skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+  }
+
+  .skill-tag {
+    padding: 0.4rem 1rem;
+    border: 1px solid var(--warm);
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+    text-transform: uppercase;
+  }
+
+  /* ── WORKS ── */
+  .works { background: var(--paper); }
+
+  .works-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+
+  .work-item {
+    background: var(--light);
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s;
+    cursor: default;
+  }
+
+  .work-item::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s;
+  }
+
+  .work-item:hover::before { transform: scaleX(1); }
+  .work-item:hover { background: white; }
+
+  .work-category {
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--warm);
+    margin-bottom: 1rem;
+  }
+
+  .work-title {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+  }
+
+  .work-desc {
+    font-size: 0.82rem;
+    line-height: 1.9;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+  }
+
+  .work-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.7rem;
+    color: var(--muted);
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--light);
+  }
+
+  .work-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2rem;
+    color: rgba(0,0,0,0.05);
+    position: absolute;
+    top: 1rem;
+    right: 1.5rem;
+  }
+
+  /* ── SERVICES ── */
+  .services { background: var(--ink); color: white; }
+  .services .section-title { color: white; }
+  .services .section-line { background: rgba(255,255,255,0.1); }
+
+  .services-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: rgba(255,255,255,0.05);
+  }
+
+  .service-item {
+    padding: 3rem;
+    background: var(--ink);
+    transition: background 0.3s;
+    position: relative;
+  }
+
+  .service-item:hover { background: #2a1a0a; }
+
+  .service-icon {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .service-name {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: var(--warm);
+  }
+
+  .service-desc {
+    font-size: 0.85rem;
+    line-height: 2;
+    color: rgba(255,255,255,0.5);
+  }
+
+  .service-price {
+    margin-top: 1.5rem;
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.5rem;
+    color: white;
+  }
+
+  .service-price span {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 0.1em;
+  }
+
+  /* ── CONTACT ── */
+  .contact {
+    background: var(--paper);
+    text-align: center;
+  }
+
+  .contact .section-header {
+    justify-content: center;
+  }
+
+  .contact-lead {
+    font-size: 1.05rem;
+    line-height: 2.2;
+    color: var(--muted);
+    max-width: 600px;
+    margin: 0 auto 3rem;
+  }
+
+  .contact-btn {
+    display: inline-block;
+    padding: 1.2rem 4rem;
+    background: var(--ink);
+    color: var(--paper);
+    text-decoration: none;
+    font-size: 0.8rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    transition: all 0.3s;
+    margin-bottom: 1rem;
+  }
+
+  .contact-btn:hover { background: var(--accent); }
+
+  .contact-note {
+    font-size: 0.75rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    padding: 2.5rem 6rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: rgba(255,255,255,0.3);
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes expand {
+    to { transform: scaleX(1); }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1.5rem 2rem; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-left { padding: 7rem 2rem 4rem; }
+    .hero-right { display: none; }
+    section { padding: 5rem 2rem; }
+    .stats { grid-template-columns: repeat(2, 1fr); padding: 3rem 2rem; }
+    .profile-inner { grid-template-columns: 1fr; gap: 3rem; }
+    .works-grid { grid-template-columns: 1fr; }
+    .services-list { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">RE / Writer</a>
+  <ul class="nav-links">
+    <li><a href="#profile">Profile</a></li>
+    <li><a href="#works">Works</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Real Estate Content Writer</p>
+    <h1 class="hero-title">不動産の<br>言葉を、<br><em>資産</em>に。</h1>
+    <p class="hero-sub">物件の価値を正確に伝え、読者の意思決定を動かす。不動産専門ライターが、確かなコンテンツで貴社のブランドを支えます。</p>
+    <a href="#works" class="hero-cta">実績を見る →</a>
+    <div class="scroll-indicator">
+      <div class="scroll-line"></div>
+      Scroll
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-bg"></div>
+    <div class="hero-pattern"></div>
+    <div class="hero-tagline">不動産専門ライター</div>
+    <div class="hero-number">RE</div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat-item">
+    <div class="stat-number">500<small style="font-size:1.5rem">+</small></div>
+    <div class="stat-label">執筆記事数</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-number">8</div>
+    <div class="stat-label">年の経験</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-number">30<small style="font-size:1.5rem">+</small></div>
+    <div class="stat-label">取引クライアント数</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-number">98<small style="font-size:1.5rem">%</small></div>
+    <div class="stat-label">リピート率</div>
+  </div>
+</div>
+
+<!-- PROFILE -->
+<section class="profile" id="profile">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <h2 class="section-title">Profile</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="profile-inner">
+    <div class="profile-visual">
+      <div class="profile-img-wrap">
+        <div class="profile-img-placeholder">✦</div>
+      </div>
+      <div class="profile-badge">
+        <div class="badge-num">8</div>
+        <div class="badge-text">YEARS<br>EXP.</div>
+      </div>
+    </div>
+    <div class="profile-content">
+      <h3 class="profile-name">山田 太郎</h3>
+      <p class="profile-name-en">Taro Yamada — Real Estate Writer</p>
+      <p class="profile-bio">
+        不動産業界に特化したフリーランスライター。新築マンション・中古戸建て・投資用物件・土地活用など、あらゆる不動産カテゴリーのコンテンツ制作を手がける。<br><br>
+        宅地建物取引士の知識をベースに、読者が「次のアクションを起こしたくなる」コンテンツを追求。不動産会社のオウンドメディア、住宅情報サイト、投資系メディアなど多岐にわたる媒体で執筆実績を持つ。<br><br>
+        アウトドア・登山を趣味とし、リゾート物件・移住・自然環境に近いライフスタイルの記事では特に深い視点で執筆できることも強み。
+      </p>
+      <div class="profile-skills">
+        <span class="skill-tag">新築マンション</span>
+        <span class="skill-tag">中古戸建て</span>
+        <span class="skill-tag">不動産投資</span>
+        <span class="skill-tag">土地活用</span>
+        <span class="skill-tag">移住・リゾート</span>
+        <span class="skill-tag">SEOライティング</span>
+        <span class="skill-tag">取材・インタビュー</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORKS -->
+<section class="works" id="works">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <h2 class="section-title">Works</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="works-grid">
+    <div class="work-item">
+      <div class="work-num">01</div>
+      <p class="work-category">不動産投資メディア</p>
+      <h3 class="work-title">初心者向け不動産投資ガイド 全20記事シリーズ</h3>
+      <p class="work-desc">投資初心者が抱える疑問・不安を体系的に解消する連載コンテンツ。月間PV 15万超を達成。</p>
+      <div class="work-meta">
+        <span>2023年</span>
+        <span>SEO / 解説記事</span>
+      </div>
+    </div>
+    <div class="work-item">
+      <div class="work-num">02</div>
+      <p class="work-category">住宅情報サイト</p>
+      <h3 class="work-title">首都圏エリア別 マンション購入ガイド</h3>
+      <p class="work-desc">23区・神奈川・埼玉・千葉の各エリアの特性と物件選びのポイントを網羅した大型コンテンツ。</p>
+      <div class="work-meta">
+        <span>2023年</span>
+        <span>エリア解説</span>
+      </div>
+    </div>
+    <div class="work-item">
+      <div class="work-num">03</div>
+      <p class="work-category">移住支援メディア</p>
+      <h3 class="work-title">アウトドア移住のすすめ — 自然環境×不動産選び</h3>
+      <p class="work-desc">登山・キャンプ愛好家向けに、生活拠点の選び方と物件探しのノウハウを執筆。SNSでバズり2万シェア。</p>
+      <div class="work-meta">
+        <span>2022年</span>
+        <span>ライフスタイル</span>
+      </div>
+    </div>
+    <div class="work-item">
+      <div class="work-num">04</div>
+      <p class="work-category">不動産会社オウンドメディア</p>
+      <h3 class="work-title">土地活用の選択肢と税務メリット解説</h3>
+      <p class="work-desc">複雑な土地活用の選択肢を図解を活用しながら平易に解説。問い合わせ数が前月比180%増加。</p>
+      <div class="work-meta">
+        <span>2022年</span>
+        <span>解説 / 税務</span>
+      </div>
+    </div>
+    <div class="work-item">
+      <div class="work-num">05</div>
+      <p class="work-category">金融メディア</p>
+      <h3 class="work-title">不動産×資産形成 長期投資の考え方</h3>
+      <p class="work-desc">株式・債券との比較を交えながら、不動産を資産形成の柱に据える考え方を解説したロングフォーム記事。</p>
+      <div class="work-meta">
+        <span>2021年</span>
+        <span>資産形成 / 投資</span>
+      </div>
+    </div>
+    <div class="work-item">
+      <div class="work-num">06</div>
+      <p class="work-category">リゾート不動産サイト</p>
+      <h3 class="work-title">ニセコ・白馬 リゾート物件の魅力と注意点</h3>
+      <p class="work-desc">アウトドア経験を活かし、現地取材をもとに執筆。外国人投資家向け英語版コンテンツも並行制作。</p>
+      <div class="work-meta">
+        <span>2021年</span>
+        <span>リゾート / 取材</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <h2 class="section-title">Services</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="services-list">
+    <div class="service-item">
+      <div class="service-icon">✦</div>
+      <h3 class="service-name">SEO記事・コラム執筆</h3>
+      <p class="service-desc">検索上位を狙った不動産専門記事の制作。キーワード選定から構成・執筆・入稿まで対応可能です。</p>
+      <div class="service-price">〜¥30,000 <span>/ 記事</span></div>
+    </div>
+    <div class="service-item">
+      <div class="service-icon">◈</div>
+      <h3 class="service-name">オウンドメディア 月額顧問</h3>
+      <p class="service-desc">月4〜8本の定期執筆＋編集方針のサポート。継続的な流入増加を目指すパートナーシップ契約です。</p>
+      <div class="service-price">¥80,000〜 <span>/ 月</span></div>
+    </div>
+    <div class="service-item">
+      <div class="service-icon">◉</div>
+      <h3 class="service-name">取材・インタビュー記事</h3>
+      <p class="service-desc">業界関係者・施主・入居者へのインタビューをもとにしたリアルな声を伝えるコンテンツ制作。</p>
+      <div class="service-price">〜¥50,000 <span>/ 記事</span></div>
+    </div>
+    <div class="service-item">
+      <div class="service-icon">✿</div>
+      <h3 class="service-name">移住・リゾート特化コンテンツ</h3>
+      <p class="service-desc">アウトドア・移住をテーマにした専門コンテンツ。現地取材・体験談を交えた独自性の高い記事を提供。</p>
+      <div class="service-price">〜¥60,000 <span>/ 記事</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-header">
+    <span class="section-num">04</span>
+    <h2 class="section-title">Contact</h2>
+    <div class="section-line" style="max-width:100px"></div>
+  </div>
+  <p class="contact-lead">
+    不動産コンテンツのご相談、お見積り、執筆依頼など、<br>
+    まずはお気軽にお問い合わせください。<br>
+    通常2営業日以内にご返信いたします。
+  </p>
+  <a href="mailto:your@email.com" class="contact-btn">メールで問い合わせる</a>
+  <br>
+  <p class="contact-note">※ 現在、新規案件のご依頼を受け付けております</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2024 山田太郎 Real Estate Writer</span>
+  <span>Freelance · Remote Available · Japan</span>
+</footer>
+
+</body>
+</html>
