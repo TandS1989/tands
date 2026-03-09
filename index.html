@@ -65,11 +65,13 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:1.2rem 3rem;display:
 .about-tags{display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:2rem}
 .tag{padding:0.35rem 0.9rem;border:1px solid rgba(0,0,0,0.15);font-size:0.65rem;letter-spacing:0.12em;color:var(--gray)}
 .about-bio p{font-size:0.9rem;line-height:2.3;color:#444;margin-bottom:1.5rem}
-.cred-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:2.5rem}
-.cred-item{padding:1.2rem;background:var(--light)}
-.cred-icon{font-size:1.2rem;margin-bottom:0.5rem}
-.cred-name{font-size:0.8rem;font-weight:500;margin-bottom:0.2rem}
-.cred-desc{font-size:0.7rem;color:var(--gray)}
+.cred-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.8rem;margin-top:2.5rem}
+.cred-item{padding:1.4rem 1.2rem;background:var(--dark);border:1px solid rgba(184,151,90,0.25);position:relative;overflow:hidden;transition:border-color 0.3s}
+.cred-item::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:linear-gradient(to bottom,var(--gold),var(--gold2))}
+.cred-item:hover{border-color:rgba(184,151,90,0.6)}
+.cred-icon{font-size:1.4rem;margin-bottom:0.6rem}
+.cred-name{font-size:0.82rem;font-weight:700;color:var(--white);margin-bottom:0.3rem;letter-spacing:0.02em}
+.cred-desc{font-size:0.68rem;color:rgba(255,255,255,0.45)}
 
 /* WORKS */
 .works{background:var(--dark)}
@@ -262,7 +264,7 @@ footer span{font-size:0.65rem;letter-spacing:0.15em;color:rgba(255,255,255,0.2)}
   <p class="sec-tag">Contact</p>
   <h2 class="sec-title">お問い合わせ</h2>
   <p class="contact-lead">不動産コンテンツのご相談、お見積り、執筆依頼など、まずはお気軽にお問い合わせください。通常2営業日以内にご返信いたします。</p>
-  <a href="mailto:t-and-s@outlook.jp" class="contact-email">メールで問い合わせる</a>
+  <a href="/cdn-cgi/l/email-protection#63174e020d074e10230c16170f0c0c084d0913" class="contact-email">メールで問い合わせる</a>
   <div class="social-row">
     <a href="https://x.com/TS7973129475182" target="_blank" class="social-btn">𝕏 Twitter</a>
     <a href="https://note.com/gentle_hebe9742" target="_blank" class="social-btn">note</a>
@@ -274,8 +276,4 @@ footer span{font-size:0.65rem;letter-spacing:0.15em;color:rgba(255,255,255,0.2)}
 <!-- FOOTER -->
 <footer>
   <span>© 2024 T＆S 不動産ライタースペシャリスト</span>
-  <span>Freelance · Remote Available · Japan</span>
-</footer>
-
-</body>
-</html>
+  <span>Freelance · Remote Available ·
